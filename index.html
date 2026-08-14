@@ -371,7 +371,7 @@ const areaEl = document.createElement("strong"); areaEl.textContent = n.area || 
 const yearEl = document.createElement("span"); yearEl.textContent = n.anio || "";
 meta.appendChild(areaEl); meta.appendChild(yearEl); body.appendChild(meta);
 if (n.fuente) { const f = document.createElement("div"); f.className = "card-fuente"; f.textContent = "Fuente: " + n.fuente; body.appendChild(f); }
-if (n.updated_at) { const u = document.createElement("div"); u.className = "card-updated"; u.textContent = "Ultima actualizacion: " + formatearFecha(n.updated_at); body.appendChild(u); }
+if (n.updated_at) { const u = document.createElement("div"); u.className = "card-updated"; u.textContent = "Última actualización: " + formatearFecha(n.updated_at); body.appendChild(u); }
 const link = document.createElement("a");
 link.className = "card-btn";
 link.target = "_blank"; link.rel = "noopener noreferrer";
