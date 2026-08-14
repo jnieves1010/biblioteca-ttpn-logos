@@ -193,7 +193,7 @@
     </div>
   </header>
   <section class="hero">
-    <p>Legislacion, codigos, tratados y jurisprudencia para el ejercicio profesional.<br>Informacion confiable, actualizada y siempre disponible.</p>
+    <p>Legislación, códigos, tratados y jurisprudencia para el ejercicio profesional.<br>Informacion confiable, actualizada y siempre disponible.</p>
     <div class="hero-search">
       <input type="text" id="buscador" placeholder="Buscar por titulo, palabra clave o materia" />
     </div>
@@ -225,7 +225,7 @@
     <div class="modal-body">
       <input type="hidden" id="editId" />
       <label>Titulo de la norma *</label>
-      <input type="text" id="fTitulo" placeholder="Ej: Ley Organica del Trabajo" />
+      <input type="text" id="fTitulo" placeholder="Ej: Ley Orgánica del Trabajo" />
       <div class="row2">
         <div><label>Categoria *</label><select id="fCategoria"></select></div>
         <div><label>Area *</label><select id="fArea"></select></div>
@@ -259,9 +259,9 @@ const SUPABASE_ANON_KEY = "sb_publishable_3xsFtZ0IGg0GEfZkgIimeQ_TGXlXA0W";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const CATEGORIAS = [
 { id: "all", label: "Todas" },
-{ id: "constitucion", label: "Constitucion" },
-{ id: "codigos", label: "Codigos" },
-{ id: "leyes-organicas", label: "Leyes Organicas" },
+{ id: "constitución", label: "Constitución" },
+{ id: "códigos", label: "Códigos" },
+{ id: "leyes-orgánicas", label: "Leyes Orgánicas" },
 { id: "leyes-ordinarias", label: "Leyes Ordinarias" },
 { id: "leyes-especiales", label: "Leyes Especiales" },
 { id: "tratados", label: "Tratados Internacionales" },
@@ -375,7 +375,7 @@ if (n.updated_at) { const u = document.createElement("div"); u.className = "card
 const link = document.createElement("a");
 link.className = "card-btn";
 link.target = "_blank"; link.rel = "noopener noreferrer";
-link.textContent = "VER AQUI";
+link.textContent = "VER AQUÍ";
 if (n.pdf_path) {
 link.href = "#";
 link.onclick = async (e) => { e.preventDefault(); const { data } = await supabaseClient.storage.from("gacetas").createSignedUrl(n.pdf_path, 3600); if (data && data.signedUrl) window.open(data.signedUrl, "_blank"); else alert("No se pudo abrir el PDF."); };
@@ -403,7 +403,7 @@ if (!estado.esAdmin) { alert("No tienes permisos."); return; }
 document.getElementById("modalTitulo").textContent = "Agregar Norma";
 document.getElementById("editId").value = "";
 document.getElementById("fTitulo").value = "";
-document.getElementById("fCategoria").value = "leyes-organicas";
+document.getElementById("fCategoria").value = "leyes-orgánicas";
 document.getElementById("fArea").value = "Laboral";
 document.getElementById("fAnio").value = new Date().getFullYear();
 document.getElementById("fFuente").value = "";
@@ -418,7 +418,7 @@ if (!estado.esAdmin) { alert("No tienes permisos."); return; }
 document.getElementById("modalTitulo").textContent = "Editar Norma";
 document.getElementById("editId").value = n.id;
 document.getElementById("fTitulo").value = n.titulo || "";
-document.getElementById("fCategoria").value = n.categoria || "leyes-organicas";
+document.getElementById("fCategoria").value = n.categoria || "leyes-orgánicas";
 document.getElementById("fArea").value = n.area || "Laboral";
 document.getElementById("fAnio").value = n.anio || "";
 document.getElementById("fFuente").value = n.fuente || "";
