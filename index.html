@@ -343,7 +343,7 @@ function renderResultados() {
 const grid = document.getElementById("grid");
 grid.innerHTML = "";
 const filtrados = estado.normativa.filter(n => {
-const q = estado.busqueda;
+const q = limpiarTexto(estado.busqueda);
 const matchTexto = !q || limpiarTexto(n.titulo).includes(q) || limpiarTexto(n.descripcion).includes(q) || limpiarTexto(n.fuente).includes(q) || limpiarTexto(n.area).includes(q);
 const matchCat = estado.categoria === "all" || n.categoria === estado.categoria;
 const matchArea = estado.area === "Todas las áreas" || n.area === estado.area;
