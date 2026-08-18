@@ -338,12 +338,13 @@ AREAS.filter(a => a !== "Todas las áreas").forEach(a => { const opt = document.
 }
 function toggleDestacados() { estado.destacados = !estado.destacados; document.getElementById("destacadosBtn").classList.toggle("active", estado.destacados); renderResultados(); }
 function formatearFecha(fechaStr) { if (!fechaStr) return ""; const d = new Date(fechaStr); return String(d.getDate()).padStart(2,"0") + "/" + String(d.getMonth()+1).padStart(2,"0") + "/" + d.getFullYear(); }
+function limpiarTexto(t) { return (t || "").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 function renderResultados() {
 const grid = document.getElementById("grid");
 grid.innerHTML = "";
 const filtrados = estado.normativa.filter(n => {
 const q = estado.busqueda;
-const matchTexto = !q || (n.titulo||"").toLowerCase().includes(q) || (n.descripcion||"").toLowerCase().includes(q) || (n.fuente||"").toLowerCase().includes(q) || (n.area||"").toLowerCase().includes(q);
+const matchTexto = !q || limpiarTexto(n.titulo).includes(q) || limpiarTexto(n.descripcion).includes(q) || limpiarTexto(n.fuente).includes(q) || limpiarTexto(n.area).includes(q);
 const matchCat = estado.categoria === "all" || n.categoria === estado.categoria;
 const matchArea = estado.area === "Todas las áreas" || n.area === estado.area;
 const matchDest = !estado.destacados || n.destacado;
