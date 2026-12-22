@@ -275,7 +275,7 @@ const CATEGORIAS = [
 { id: "avisos-oficiales", label: "Avisos Oficiales" },
 { id: "convenios", label: "Convenios" }
 ];
-const AREAS = ["Todas las áreas","Laboral","Administrativo","Petrolero y Minas","Tributario","Propiedad Intelectual","Internacional","Corporativo / Mercantil","Civil","Penal","Bancario y Financiero","Telecomunicaciones","Ambiental","Consumidor / Competencia","Arbitraje y RAC","Constitucional"];
+const AREAS = ["Todas las áreas","Laboral","Administrativo","Petrolero y Minas","Tributario","Propiedad Intelectual","Internacional","Corporativo / Mercantil","Civil","Penal","Bancario y Financiero","Telecomunicaciones","Ambiental","Consumidor / Competencia","Arbitraje y RAC","Constitucional","Actividad Aseguradora"];
 let estado = { user: null, esAdmin: false, normativa: [], categoria: "all", area: "Todas las áreas", busqueda: "", destacados: false };
 function esUsuarioAdmin(email) { if (!email) return false; return CORREOS_ADMIN.map(function(c){return c.toLowerCase();}).includes(email.toLowerCase()); }
 function toggleMenu() { document.getElementById("menuDropdown").classList.toggle("show"); }
